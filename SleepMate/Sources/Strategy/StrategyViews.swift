@@ -328,7 +328,7 @@ struct InterviewView: View {
             }
         }
         .task {
-            if !hasKey { error = "AI 키가 없어 대화를 할 수 없어요. 직접 입력으로 바로 정할 수 있어요." }
+            if !hasKey, !UserDefaults.standard.bool(forKey: "demoInterview") { error = "AI 키가 없어 대화를 할 수 없어요. 직접 입력으로 바로 정할 수 있어요." }
         }
     }
 

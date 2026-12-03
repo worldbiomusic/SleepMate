@@ -128,7 +128,7 @@ struct MemoryView: View {
                 Text("막대: 목표보다 늦게 잔 분 · 아래 점: 개입 (초록 = 받아들임)").font(.caption2).foregroundStyle(.secondary)
                 ForEach(memory.episodes.prefix(5)) { e in
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(e.day.formatted(.dateTime.month().day().weekday(.abbreviated))).font(.subheadline.bold())
+                        Text(e.day.formatted(.dateTime.month().day().weekday(.abbreviated).locale(Locale(identifier: "ko_KR")))).font(.subheadline.bold())
                         Text(episodeLine(e)).font(.caption).foregroundStyle(.secondary)
                     }
                 }
@@ -179,7 +179,7 @@ struct MemoryView: View {
                         .foregroundStyle(r.outcome == .accepted ? .green : (r.outcome == .ignored ? .gray : .orange))
                     VStack(alignment: .leading) {
                         Text("\(r.kindLabel) · \(toneLabel(r.tone))").font(.subheadline)
-                        Text("\(r.time.formatted(.dateTime.month().day().hour().minute())) · \(r.detail)").font(.caption2).foregroundStyle(.secondary)
+                        Text("\(r.time.formatted(.dateTime.month().day().hour().minute().locale(Locale(identifier: "ko_KR")))) · \(r.detail)").font(.caption2).foregroundStyle(.secondary)
                     }
                 }
             }
