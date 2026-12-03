@@ -61,17 +61,23 @@ struct MemoryView: View {
 
     var body: some View {
         let now = AppClock.now
+        // 발표·스크린샷용: -demoMemory top|facts|learn 이면 그 부분만 보여 준다
+        let only = UserDefaults.standard.string(forKey: "demoMemory")
         List {
-            realtimeSection(now)
-            episodeSection
-            factSection(now)
-            outcomeSection
-            declaredSection
-            Section {
+            if only == nil || only == "top" {
+                realtimeSection(now)
+                episodeSection
+            }
+            if only == nil || only == "facts" { factSection(now) }
+            if only == nil || only == "learn" {
+                outcomeSection
+                declaredSection
+            }
+            if only == nil || only == "learn" { Section {
                 Button("기억 모두 지우기", role: .destructive) { confirmReset = true }
             } footer: {
                 Text("기억은 이 아이폰 안에만 저장돼요. Claude에게는 신뢰도가 높은 습관 문장 3개까지만, Jev에게는 ‘오늘 늦게 자는 요일인지’ 같은 예/아니오만 보내요.")
-            }
+            } }
         }
         .navigationTitle("나에 대한 기억")
         .onAppear {

@@ -122,6 +122,10 @@ struct ContentView: View {
                 if let n = d.string(forKey: "testTomorrow"), let v = DayPreset.allCases.first(where: { "\($0)" == n }) { lab.tomorrow = v }
                 if let n = d.string(forKey: "testClock"), let v = TestLab.ClockMode.allCases.first(where: { "\($0)" == n }) { lab.clock = v }
                 lab.apply(store: store, ctx: ctx, calendar: calendar)
+                if d.string(forKey: "demoMemory") != nil {      // 발표용: 기억 화면을 바로 연다
+                    try? await Task.sleep(for: .milliseconds(600))
+                    tour.showMemory = true
+                }
                 return
             }
             guard DemoMode.isOn else { return }

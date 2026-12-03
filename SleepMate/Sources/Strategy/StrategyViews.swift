@@ -254,14 +254,26 @@ struct InterviewView: View {
     @Environment(ContextStore.self) private var ctx
     @Environment(\.dismiss) private var dismiss
     @State private var store = PersonalStore.shared
-    @State private var shown: [InterviewClient.Turn] = [.init(role: .assistant, text: InterviewClient.opening.reply)]
+    @State private var shown: [InterviewClient.Turn] = UserDefaults.standard.bool(forKey: "demoInterview")
+        ? InterviewView.demoTurns : [.init(role: .assistant, text: InterviewClient.opening.reply)]
     @State private var history: [InterviewClient.Turn] = []
     @State private var quick: [String] = InterviewClient.opening.quickReplies
     @State private var text = ""
     @State private var loading = false
     @State private var error: String?
-    @State private var done = false
+    @State private var done = UserDefaults.standard.bool(forKey: "demoInterview")
     @State private var redFlag = false
+
+    /// 발표·스크린샷용 예시 대화 (-demoInterview YES 일 때만)
+    static let demoTurns: [InterviewClient.Turn] = [
+        .init(role: .assistant, text: InterviewClient.opening.reply),
+        .init(role: .user, text: "평일엔 12시 반에 자서 7시 반에 일어나요"),
+        .init(role: .assistant, text: "주말에는 몇 시쯤 자고 일어나세요?"),
+        .init(role: .user, text: "주말엔 2시에 자서 10시 넘어서 일어나요"),
+        .init(role: .assistant, text: "커피는 하루에 몇 잔, 마지막 잔은 보통 언제 드세요?"),
+        .init(role: .user, text: "2잔이요. 마지막은 오후 4시쯤"),
+        .init(role: .assistant, text: "고마워요! 저녁형에 가깝고, 평일과 주말 수면 시간이 2시간쯤 차이 나요. 오후 커피와 주말 기상 시간을 먼저 챙겨 볼게요."),
+    ]
     private let hasKey = KeyStore.load() != nil
 
     var body: some View {

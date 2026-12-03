@@ -111,6 +111,12 @@ jobs:
           shoot s1-strategies    -demoData YES -demoScreen strategies
           shoot s2-strategy      -demoData YES -demoScreen strategy
           shoot s3-interview     -demoData YES -demoScreen interview
+          # ---- 발표용: 기억 4층 (예시 4주 기록) · 예시 인터뷰 ----
+          shoot m1-memory-top    -testSleep good -testClock evening -demoTab now -demoMemory top
+          shoot m2-memory-facts  -testSleep good -testClock evening -demoTab now -demoMemory facts
+          shoot m3-memory-learn  -testSleep good -testClock evening -demoTab now -demoMemory learn
+          shoot n8-now-day-good  -testSleep good -testClock day -demoTab now
+          shoot s4-interview-demo -demoData YES -demoScreen interview -demoInterview YES
 
           # ---- 테스트 모드 (더미 데이터) ----
           shoot t1-short-today   -testSleep short -testToday morningFocus -testClock morning -demoTab today
