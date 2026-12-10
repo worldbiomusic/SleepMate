@@ -71,6 +71,14 @@ struct ContentView: View {
             NavigationStack { MemoryView() }
                 .overlay(alignment: .bottom) { if let c = tour.caption { TourCaption(text: c, bottom: 40) } }
         }
+        .sheet(isPresented: $tour.showInterview) {
+            NavigationStack { InterviewView() }
+                .overlay(alignment: .bottom) { if let c = tour.caption { TourCaption(text: c, bottom: 40) } }
+        }
+        .sheet(isPresented: $tour.showStrategy) {
+            NavigationStack { StrategyPickerView() }
+                .overlay(alignment: .bottom) { if let c = tour.caption { TourCaption(text: c, bottom: 40) } }
+        }
         .overlay(alignment: .bottom) {
             if let c = tour.caption { TourCaption(text: c) }
         }
